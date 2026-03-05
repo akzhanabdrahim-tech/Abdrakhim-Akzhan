@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>List of courses</title>
+</head>
+<body>
+    <h1>All courses</h1>
+    <a href="?">Все</a> | <a href="?semester=Spring">Spring</a> | <a href="?semester=Fall">Autumn</a>
+
+    <table border="1">
+        <tr>
+            <th>Name</th>
+            <th>Code</th>
+            <th>Professor</th>
+            <th>Credits</th>
+        </tr>
+        {% for course in courses %}
+        <tr>
+            <td><a href="{% url 'course_detail' course.id %}">{{ course.title }}</a></td>
+            <td>{{ course.code }}</td>
+            <td>{{ course.professor.name }}</td>
+            <td>{{ course.credits }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Student Details</title>
+</head>
+<body>
+    <h1>Student: {{ student.name }}</h1>
+    <p><strong>Email:</strong> {{ student.email }}</p>
+    <p><strong>Major:</strong> {{ student.major }}</p>
+    <p><strong>Enrollment Year:</strong> {{ student.enrollment_year }}</p>
+
+    <hr>
+
+    <h2>Enrolled Courses</h2>
+    <table border="1">
+        <thead>
+            <tr>
+                <th>Course Title</th>
+                <th>Course Code</th>
+                <th>Grade</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for enrollment in student.enrollments.all %}
+            <tr>
+                <td>{{ enrollment.course.title }}</td>
+                <td>{{ enrollment.course.code }}</td>
+                <td>{{ enrollment.grade|default:"No grade assigned" }}</td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="3">This student is not enrolled in any courses.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <br>
+    <a href="{% url 'student_list' %}">Back to Student List</a>
+</body>
+</html>

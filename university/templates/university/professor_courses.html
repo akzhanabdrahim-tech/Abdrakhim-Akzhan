@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Professor's courses</title>
+</head>
+<body>
+    <h1>Professor's courses {{ professor.name }}</h1>
+    <ul>
+        {% for course in courses %}
+        <li>{{ course.code }}: {{ course.title }} ({{ course.semester }})</li>
+        {% endfor %}
+    </ul>
+    <a href="{% url 'course_list' %}">To the list of all courses</a>
+</body>
+</html>

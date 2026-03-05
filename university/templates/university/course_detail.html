@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Course details</title>
+</head>
+<body>
+    <h1>{{ course.title }} ({{ course.code }})</h1>
+    <p>Professor: {{ course.professor.name }}</p>
+    <p>Credits: {{ course.credits }}</p>
+    <p>Semester: {{ course.semester }}</p>
+
+    <h2>List of students:</h2>
+    <ul>
+        {% for enrollment in course.enrollments.all %}
+        <li>{{ enrollment.student.name }} — Rating: {{ enrollment.grade|default:"-" }}</li>
+        {% empty %}
+        <li>No one has signed for this course yet.</li>
+        {% endfor %}
+    </ul>
+    <a href="{% url 'course_list' %}">Back to the list</a>
+</body>
+</html>
